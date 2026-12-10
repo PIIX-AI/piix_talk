@@ -1,0 +1,46 @@
+[project]
+name = "piix-talk"
+version = "0.1.0"
+description = "Practise English by chatting with AI coworkers, run on a local LM Studio model"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14"
+keywords = ["english", "language-learning", "spaced-repetition", "lm-studio", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3.14",
+    "Framework :: FastAPI",
+    "Topic :: Education",
+]
+dependencies = [
+    "fastapi>=0.120",
+    "uvicorn>=0.38",
+    "httpx>=0.28",
+]
+
+[project.urls]
+Homepage = "https://piionix.com"
+Source = "https://github.com/PIIX-AI/piix_talk"
+Issues = "https://github.com/PIIX-AI/piix_talk/issues"
+Funding = "https://ko-fi.com/piixteam"
+
+[project.scripts]
+piix-talk = "piix_talk.app:main"
+piix-talk-eval = "piix_talk.evals.runner:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.16",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
